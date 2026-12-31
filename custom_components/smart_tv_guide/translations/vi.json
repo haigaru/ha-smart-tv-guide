@@ -1,0 +1,147 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Cài đặt lịch truyền hình",
+        "data": {
+          "channels": "Kênh theo dõi",
+          "tv": "TV",
+          "pre_source": "Nguồn mở trước",
+          "people": "Người ở nhà",
+          "presence": "Cảm biến có người gần TV",
+          "wait_minutes": "Chờ có người",
+          "speakers": "Loa",
+          "tts_script": "Script đọc",
+          "tts_engine": "Bộ đọc TTS",
+          "phones": "Điện thoại"
+        },
+        "data_description": {
+          "tv": "Danh sách nguồn của TV cần có tên kênh, ví dụ VTV1. Bỏ trống nếu không cần chuyển kênh.",
+          "pre_source": "Không bắt buộc. Ví dụ TiviMate: mở ứng dụng này rồi mới chọn kênh, để chuyển được dù TV đang mở gì.",
+          "people": "Chỉ nhắc và chuyển kênh khi một trong các mục này ở nhà. Bỏ trống để luôn nhắc.",
+          "presence": "Chỉ chuyển kênh TV khi một trong các cảm biến này đang bật. Loa và điện thoại không phụ thuộc mục này.",
+          "wait_minutes": "Lúc bắt đầu chưa có ai thì chờ thêm từng này phút, có người là chuyển kênh. Nhập 0 để không chờ.",
+          "tts_script": "Không bắt buộc. Script nhận hai biến: message (nội dung) và loa (danh sách loa). Nếu chọn, script được dùng thay bộ đọc TTS.",
+          "phones": "Các điện thoại đã cài ứng dụng Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "channel_required": "Chọn ít nhất một kênh.",
+      "tts_required": "Chọn script đọc hoặc bộ đọc TTS để loa phát được."
+    },
+    "abort": {
+      "cannot_connect": "Không kết nối được tới epg.io.vn. Hãy thử lại."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Chỉnh lịch truyền hình",
+        "data": {
+          "channels": "Kênh theo dõi",
+          "tv": "TV",
+          "pre_source": "Nguồn mở trước",
+          "people": "Người ở nhà",
+          "presence": "Cảm biến có người gần TV",
+          "wait_minutes": "Chờ có người",
+          "speakers": "Loa",
+          "tts_script": "Script đọc",
+          "tts_engine": "Bộ đọc TTS",
+          "phones": "Điện thoại"
+        },
+        "data_description": {
+          "tv": "Danh sách nguồn của TV cần có tên kênh, ví dụ VTV1. Bỏ trống nếu không cần chuyển kênh.",
+          "pre_source": "Không bắt buộc. Ví dụ TiviMate: mở ứng dụng này rồi mới chọn kênh, để chuyển được dù TV đang mở gì.",
+          "people": "Chỉ nhắc và chuyển kênh khi một trong các mục này ở nhà. Bỏ trống để luôn nhắc.",
+          "presence": "Chỉ chuyển kênh TV khi một trong các cảm biến này đang bật. Loa và điện thoại không phụ thuộc mục này.",
+          "wait_minutes": "Lúc bắt đầu chưa có ai thì chờ thêm từng này phút, có người là chuyển kênh. Nhập 0 để không chờ.",
+          "tts_script": "Không bắt buộc. Script nhận hai biến: message (nội dung) và loa (danh sách loa). Nếu chọn, script được dùng thay bộ đọc TTS.",
+          "phones": "Các điện thoại đã cài ứng dụng Home Assistant."
+        }
+      }
+    },
+    "error": {
+      "channel_required": "Chọn ít nhất một kênh.",
+      "tts_required": "Chọn script đọc hoặc bộ đọc TTS để loa phát được."
+    }
+  },
+  "config_subentries": {
+    "favorite": {
+      "initiate_flow": {
+        "user": "Thêm chương trình yêu thích",
+        "reconfigure": "Sửa chương trình yêu thích"
+      },
+      "entry_type": "Chương trình yêu thích",
+      "step": {
+        "user": {
+          "title": "Thêm chương trình yêu thích",
+          "data": {
+            "keywords": "Chương trình",
+            "exclude": "Bỏ qua nếu có chữ",
+            "channels": "Kênh",
+            "after": "Từ giờ",
+            "before": "Tới giờ",
+            "actions": "Khi bắt đầu"
+          },
+          "data_description": {
+            "keywords": "Chọn trong danh sách của hôm nay và ngày mai (phim ở trên cùng; khi sửa chỉ hiện các kênh đã lưu), hoặc gõ tên bất kỳ, ví dụ: Quán nhà Haha. Không phân biệt chữ hoa, chữ thường.",
+            "exclude": "Không bắt buộc.",
+            "channels": "Bỏ trống để tìm ở mọi kênh đang theo dõi.",
+            "after": "Chỉ tính chương trình bắt đầu trong khung giờ này. Đặt hai giờ bằng nhau để tính cả ngày."
+          }
+        },
+        "reconfigure": {
+          "title": "Sửa chương trình yêu thích",
+          "data": {
+            "keywords": "Chương trình",
+            "exclude": "Bỏ qua nếu có chữ",
+            "channels": "Kênh",
+            "after": "Từ giờ",
+            "before": "Tới giờ",
+            "actions": "Khi bắt đầu"
+          },
+          "data_description": {
+            "keywords": "Chọn trong danh sách của hôm nay và ngày mai (phim ở trên cùng; khi sửa chỉ hiện các kênh đã lưu), hoặc gõ tên bất kỳ, ví dụ: Quán nhà Haha. Không phân biệt chữ hoa, chữ thường.",
+            "exclude": "Không bắt buộc.",
+            "channels": "Bỏ trống để tìm ở mọi kênh đang theo dõi.",
+            "after": "Chỉ tính chương trình bắt đầu trong khung giờ này. Đặt hai giờ bằng nhau để tính cả ngày."
+          }
+        }
+      },
+      "error": {
+        "keyword_required": "Nhập ít nhất một chương trình."
+      },
+      "abort": {
+        "reconfigure_successful": "Đã lưu chương trình."
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "tv": "Chuyển kênh TV",
+        "speaker": "Đọc loa",
+        "phone": "Báo điện thoại"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current": {
+        "name": "{channel} đang chiếu"
+      },
+      "next": {
+        "name": "{channel} sắp chiếu"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "name": "Lịch {channel}"
+      },
+      "favorites": {
+        "name": "Yêu thích"
+      }
+    }
+  }
+}

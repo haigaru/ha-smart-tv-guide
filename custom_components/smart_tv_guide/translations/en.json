@@ -1,0 +1,147 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the TV guide",
+        "data": {
+          "channels": "Channels",
+          "tv": "TV",
+          "pre_source": "Source to open first",
+          "people": "People at home",
+          "presence": "Presence sensors near the TV",
+          "wait_minutes": "Wait for someone",
+          "speakers": "Speakers",
+          "tts_script": "Reading script",
+          "tts_engine": "TTS engine",
+          "phones": "Phones"
+        },
+        "data_description": {
+          "tv": "The TV's source list must contain the channel names, for example VTV1. Leave empty if you don't need channel switching.",
+          "pre_source": "Optional. For example TiviMate: opened before picking the channel, so switching works whatever the TV is showing.",
+          "people": "Only remind and switch when one of these is home. Leave empty to always remind.",
+          "presence": "Only switch the TV when one of these sensors is on. Speakers and phones ignore this.",
+          "wait_minutes": "If nobody is there at the start, wait this many minutes and switch when someone shows up. Enter 0 to not wait.",
+          "tts_script": "Optional. The script receives two variables: message (text) and loa (list of speakers). If set, it is used instead of the TTS engine.",
+          "phones": "Phones with the Home Assistant app."
+        }
+      }
+    },
+    "error": {
+      "channel_required": "Pick at least one channel.",
+      "tts_required": "Pick a reading script or a TTS engine so the speakers can talk."
+    },
+    "abort": {
+      "cannot_connect": "Could not reach epg.io.vn. Try again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit the TV guide",
+        "data": {
+          "channels": "Channels",
+          "tv": "TV",
+          "pre_source": "Source to open first",
+          "people": "People at home",
+          "presence": "Presence sensors near the TV",
+          "wait_minutes": "Wait for someone",
+          "speakers": "Speakers",
+          "tts_script": "Reading script",
+          "tts_engine": "TTS engine",
+          "phones": "Phones"
+        },
+        "data_description": {
+          "tv": "The TV's source list must contain the channel names, for example VTV1. Leave empty if you don't need channel switching.",
+          "pre_source": "Optional. For example TiviMate: opened before picking the channel, so switching works whatever the TV is showing.",
+          "people": "Only remind and switch when one of these is home. Leave empty to always remind.",
+          "presence": "Only switch the TV when one of these sensors is on. Speakers and phones ignore this.",
+          "wait_minutes": "If nobody is there at the start, wait this many minutes and switch when someone shows up. Enter 0 to not wait.",
+          "tts_script": "Optional. The script receives two variables: message (text) and loa (list of speakers). If set, it is used instead of the TTS engine.",
+          "phones": "Phones with the Home Assistant app."
+        }
+      }
+    },
+    "error": {
+      "channel_required": "Pick at least one channel.",
+      "tts_required": "Pick a reading script or a TTS engine so the speakers can talk."
+    }
+  },
+  "config_subentries": {
+    "favorite": {
+      "initiate_flow": {
+        "user": "Add favorite programme",
+        "reconfigure": "Edit favorite programme"
+      },
+      "entry_type": "Favorite programme",
+      "step": {
+        "user": {
+          "title": "Add favorite programme",
+          "data": {
+            "keywords": "Programme",
+            "exclude": "Skip if it contains",
+            "channels": "Channels",
+            "after": "From",
+            "before": "Until",
+            "actions": "When it starts"
+          },
+          "data_description": {
+            "keywords": "Pick from today's and tomorrow's list (series come first; when editing, only the saved channels), or type any name. Case does not matter.",
+            "exclude": "Optional.",
+            "channels": "Leave empty to search every channel you follow.",
+            "after": "Only programmes starting in this window count. Set both times equal for the whole day."
+          }
+        },
+        "reconfigure": {
+          "title": "Edit favorite programme",
+          "data": {
+            "keywords": "Programme",
+            "exclude": "Skip if it contains",
+            "channels": "Channels",
+            "after": "From",
+            "before": "Until",
+            "actions": "When it starts"
+          },
+          "data_description": {
+            "keywords": "Pick from today's and tomorrow's list (series come first; when editing, only the saved channels), or type any name. Case does not matter.",
+            "exclude": "Optional.",
+            "channels": "Leave empty to search every channel you follow.",
+            "after": "Only programmes starting in this window count. Set both times equal for the whole day."
+          }
+        }
+      },
+      "error": {
+        "keyword_required": "Enter at least one programme."
+      },
+      "abort": {
+        "reconfigure_successful": "Programme saved."
+      }
+    }
+  },
+  "selector": {
+    "action": {
+      "options": {
+        "tv": "Switch the TV channel",
+        "speaker": "Announce on speakers",
+        "phone": "Notify phones"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "current": {
+        "name": "{channel} now"
+      },
+      "next": {
+        "name": "{channel} next"
+      }
+    },
+    "calendar": {
+      "schedule": {
+        "name": "{channel} schedule"
+      },
+      "favorites": {
+        "name": "Favorites"
+      }
+    }
+  }
+}
